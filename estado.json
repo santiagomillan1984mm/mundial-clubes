@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-05T05:43:09.320Z",
+  "ultimaActualizacion": "2026-12-05T05:43:10.741Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -468,7 +468,7 @@
         "local": "pa6",
         "visitante": "pa12",
         "golesLocal": 3,
-        "golesVisitante": null
+        "golesVisitante": 4
       },
       {
         "id": "liga_27",
@@ -2129,7 +2129,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-05T05:43:09.321Z",
+    "at": "2026-12-05T05:43:10.741Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -2141,7 +2141,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 25,
+        "jug": 26,
         "total": 100,
         "top": [
           {
@@ -2403,6 +2403,15 @@
         "luciano",
         3,
         5
+      ],
+      [
+        "Liga AFA",
+        "Vélez Sarsfield",
+        "santi",
+        "San Lorenzo",
+        "luciano",
+        3,
+        4
       ],
       [
         "Copa Argentina",

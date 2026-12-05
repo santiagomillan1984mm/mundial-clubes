@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-05T04:59:06.624Z",
+  "ultimaActualizacion": "2026-12-05T05:19:50.727Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -1356,9 +1356,9 @@
           "id": "cr1_16",
           "local": "pa3",
           "visitante": "mx_santi",
-          "golesLocal": null,
-          "golesVisitante": null,
-          "ganador": null
+          "golesLocal": 13,
+          "golesVisitante": 1,
+          "ganador": "pa3"
         }
       ],
       "r2": [
@@ -2129,7 +2129,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-05T04:59:06.624Z",
+    "at": "2026-12-05T05:19:50.727Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -2475,6 +2475,15 @@
         "luciano",
         4,
         7
+      ],
+      [
+        "Copa Argentina",
+        "Racing Club",
+        "luciano",
+        "Santos Laguna",
+        "santi",
+        13,
+        1
       ],
       [
         "Promoción",

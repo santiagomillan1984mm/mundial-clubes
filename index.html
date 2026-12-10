@@ -8029,7 +8029,7 @@ function pfPartidos() {
 function pfStats(k) {
   const ps = pfPartidos().filter(m => m.l.dueno === k || m.v.dueno === k).filter(m => m.l.dueno !== m.v.dueno)
   const st = { pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, forma: [], mejorInv: 0, mejorGan: 0, goleada: null, derrota: null, porComp: {}, equipos: {},
-    clasicos: {}, grandes: new Set(), vallas: 0, maxGol: 0, partidazo: false, clasicoPaliza: false, clubesGan: new Set() }
+    clasicos: {}, derbis: { pj: 0, pg: 0 }, grandes: new Set(), vallas: 0, maxGol: 0, partidazo: false, clasicoPaliza: false, clubesGan: new Set() }
   let inv = 0, gan = 0
   for (const m of ps) {
     const yo = m.l.dueno === k ? m.l : m.v, rival = m.l.dueno === k ? m.v : m.l
@@ -8052,6 +8052,7 @@ function pfStats(k) {
     if (r === 'G') st.clubesGan.add(yo.nombre)
     const cl = clasicoDe(yo.nombre, rival.nombre)
     if (cl) { const c = st.clasicos[cl] ||= { pj: 0, pg: 0 }; c.pj++; if (r === 'G') { c.pg++; if (dif >= 3) st.clasicoPaliza = true } }
+    else { const rg = regionDe(yo.nombre); if (rg && rg === regionDe(rival.nombre)) { st.derbis.pj++; if (r === 'G') st.derbis.pg++ } }
     const gr = GRANDES_ARG.find(g => pfNorm(rival.nombre) === g || (GRANDES_ALIAS[g] || []).includes(pfNorm(rival.nombre)))
     if (gr && r === 'G') st.grandes.add(gr)
   }
@@ -8080,6 +8081,17 @@ const CLASICOS_ARG = [
   { k: 'mendocino', i: '🍇', t: 'Clásico mendocino', eq: [['indep. rivadavia', 'independiente rivadavia'], ['gimnasia (mendoza)', 'gimnasia de mendoza']] },
   { k: 'norte', i: '🦑', t: 'Clásico de zona norte', eq: [['tigre'], ['platense']] },
 ]
+// Derbis regionales: equipos de la misma zona (que no sean un clásico tradicional)
+const REGIONES_ARG = {
+  'Capital': ['boca juniors', 'boca', 'river plate', 'river', 'san lorenzo', 'huracan', 'velez sarsfield', 'velez', 'argentinos juniors', 'argentinos', 'barracas central', 'dep. riestra', 'deportivo riestra'],
+  'Conurbano sur': ['racing club', 'racing', 'independiente', 'banfield', 'lanus', 'defensa y justicia'],
+  'Zona norte': ['tigre', 'platense'],
+  'La Plata': ['estudiantes', 'gimnasia lp'],
+  'Córdoba': ['talleres', 'belgrano', 'instituto', 'estudiantes (rio cuarto)'],
+  'Santa Fe': ['rosario central', "newell's", 'newells', 'union de santa fe', 'union'],
+  'Mendoza': ['indep. rivadavia', 'independiente rivadavia', 'gimnasia (mendoza)'],
+}
+function regionDe(n) { const x = pfNorm(n); return Object.keys(REGIONES_ARG).find(r => REGIONES_ARG[r].includes(x)) || null }
 const GRANDES_ARG = ['boca juniors', 'river plate', 'racing club', 'independiente', 'san lorenzo']
 const GRANDES_ALIAS = { 'boca juniors': ['boca'], 'river plate': ['river'], 'racing club': ['racing'], 'independiente': ['ca independiente'], 'san lorenzo': ['san lorenzo de almagro'] }
 function clasicoDe(a, b) {
@@ -8099,7 +8111,8 @@ function pfLogros(st, ti) {
     { i: '🦁', t: 'Rey de los clásicos', d: `Ganar 10 clásicos (${totalClas})`, ok: totalClas >= 10 },
     { i: '🗺️', t: 'Gira de clásicos', d: `Ganar 5 clásicos distintos (${distintos})`, ok: distintos >= 5 },
     { i: '💀', t: 'Baile en el clásico', d: 'Ganar un clásico por 3 o más', ok: st.clasicoPaliza },
-    { i: '🏛️', t: 'Verdugo de los grandes', d: `Ganarle a los 5 grandes (${st.grandes.size}/5)`, ok: st.grandes.size >= 5 },
+    { i: '🏛️', t: 'Verdugo de los grandes', d: `Ganarle a 4 de los 5 grandes (${Math.min(st.grandes.size, 4)}/4)`, ok: st.grandes.size >= 4 },
+    { i: '🏙️', t: 'Dueño de la región', d: `Ganar 10 derbis regionales (${st.derbis.pg})`, ok: st.derbis.pg >= 10 },
     { i: '🏆', t: 'Primer título', d: 'Ganar cualquier copa', ok: ti.total >= 1 },
     { i: '🥈', t: 'Doblete', d: '2 títulos en una temporada', ok: ti.maxAnio >= 2 },
     { i: '👑', t: 'Triplete', d: '3 títulos en una temporada', ok: ti.maxAnio >= 3 },
@@ -8204,7 +8217,8 @@ function renderPerfiles() {
     </div>` : ''}
     <div class="card"><div class="card-titulo">⚔️ Clásicos — ${clasLogros.filter(l => l.ok).length}/${clasLogros.length}</div>
       <div class="pf-logros">${clasLogros.map(l => `<div class="pf-logro ${l.ok ? 'on' : 'off'}"><div class="i">${l.i}</div><b>${l.t}</b><small>${l.d}</small></div>`).join('')}</div>
-      <p class="text-gris" style="font-size:11px;margin-top:8px;">Cuentan los clásicos ganados con cualquier club tuyo, en todas las competiciones y temporadas.</p>
+      <div class="pf-fila" style="margin-top:10px;"><span class="n">🏙️ Derbis regionales</span><span class="text-gris">${st.derbis.pg} ganados de ${st.derbis.pj}</span></div>
+      <p class="text-gris" style="font-size:11px;margin-top:8px;">Cuentan solo los partidos de un club tuyo contra uno de ${PF_JUG[otro].nombre}, en todas las competiciones y temporadas. Derbi regional: dos equipos de la misma zona (Capital, Conurbano sur, Zona norte, La Plata, Córdoba, Santa Fe o Mendoza) que no sean un clásico.</p>
     </div>
     <div class="card"><div class="card-titulo">🎖️ Logros — ${hechos}/${logros.length}</div>
       <div class="pf-logros">${logros.map(l => `<div class="pf-logro ${l.ok ? 'on' : 'off'}"><div class="i">${l.i}</div><b>${l.t}</b><small>${l.d}</small></div>`).join('')}</div>

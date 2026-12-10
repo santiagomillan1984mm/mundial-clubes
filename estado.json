@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-10T05:55:55.176Z",
+  "ultimaActualizacion": "2026-12-10T05:55:56.332Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -484,7 +484,7 @@
         "local": "pa15",
         "visitante": "pa25",
         "golesLocal": 1,
-        "golesVisitante": null
+        "golesVisitante": 2
       },
       {
         "id": "liga_29",
@@ -1898,7 +1898,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-10T05:55:55.177Z",
+    "at": "2026-12-10T05:55:56.332Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -1910,7 +1910,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 27,
+        "jug": 28,
         "total": 100,
         "top": [
           {
@@ -2190,6 +2190,15 @@
         "luciano",
         5,
         5
+      ],
+      [
+        "Liga AFA",
+        "Huracán",
+        "santi",
+        "Gimnasia LP",
+        "luciano",
+        1,
+        2
       ],
       [
         "Copa Argentina",

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-10T05:55:56.332Z",
+  "ultimaActualizacion": "2026-12-10T06:15:10.437Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -1348,9 +1348,9 @@
           "id": "cr1_15",
           "local": "pa25",
           "visitante": "pa17",
-          "golesLocal": null,
-          "golesVisitante": null,
-          "ganador": null
+          "golesLocal": 8,
+          "golesVisitante": 2,
+          "ganador": "pa25"
         },
         {
           "id": "cr1_16",
@@ -1390,6 +1390,14 @@
           "id": "cr2_4",
           "local": "pa14",
           "visitante": "pa16",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "ganador": null
+        },
+        {
+          "id": "cr2_8",
+          "local": "pa25",
+          "visitante": "pa3",
           "golesLocal": null,
           "golesVisitante": null,
           "ganador": null
@@ -1898,7 +1906,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-10T05:55:56.332Z",
+    "at": "2026-12-10T06:15:10.437Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -2271,6 +2279,15 @@
         "luciano",
         4,
         7
+      ],
+      [
+        "Copa Argentina",
+        "Gimnasia LP",
+        "luciano",
+        "Instituto",
+        "santi",
+        8,
+        2
       ],
       [
         "Copa Argentina",

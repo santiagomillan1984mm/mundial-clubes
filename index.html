@@ -8028,7 +8028,8 @@ function pfPartidos() {
 }
 function pfStats(k) {
   const ps = pfPartidos().filter(m => m.l.dueno === k || m.v.dueno === k).filter(m => m.l.dueno !== m.v.dueno)
-  const st = { pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, forma: [], mejorInv: 0, mejorGan: 0, goleada: null, derrota: null, porComp: {}, equipos: {} }
+  const st = { pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, forma: [], mejorInv: 0, mejorGan: 0, goleada: null, derrota: null, porComp: {}, equipos: {},
+    clasicos: {}, grandes: new Set(), vallas: 0, maxGol: 0, partidazo: false, clasicoPaliza: false, clubesGan: new Set() }
   let inv = 0, gan = 0
   for (const m of ps) {
     const yo = m.l.dueno === k ? m.l : m.v, rival = m.l.dueno === k ? m.v : m.l
@@ -8044,6 +8045,15 @@ function pfStats(k) {
     pc.pj++; pc.gf += gf; pc.gc += gc; pc[{ G: 'pg', E: 'pe', P: 'pp' }[r]]++
     const eq = st.equipos[yo.nombre] ||= { nombre: yo.nombre, pj: 0, pg: 0, gf: 0 }
     eq.pj++; eq.gf += gf; if (r === 'G') eq.pg++
+    // clásicos y otros logros
+    if (gc === 0) st.vallas++
+    st.maxGol = Math.max(st.maxGol, gf)
+    if (gf + gc >= 10) st.partidazo = true
+    if (r === 'G') st.clubesGan.add(yo.nombre)
+    const cl = clasicoDe(yo.nombre, rival.nombre)
+    if (cl) { const c = st.clasicos[cl] ||= { pj: 0, pg: 0 }; c.pj++; if (r === 'G') { c.pg++; if (dif >= 3) st.clasicoPaliza = true } }
+    const gr = GRANDES_ARG.find(g => pfNorm(rival.nombre) === g || (GRANDES_ALIAS[g] || []).includes(pfNorm(rival.nombre)))
+    if (gr && r === 'G') st.grandes.add(gr)
   }
   st.racha = (() => { const f = st.forma; if (!f.length) return null; const u = f[f.length - 1]; let n = 0; for (let i = f.length - 1; i >= 0 && f[i] === u; i--) n++; return { tipo: u, n } })()
   return st
@@ -8057,8 +8067,39 @@ function pfTitulos(k) {
   const porAnio = {}; h.forEach(x => { porAnio[x.temporada] = (porAnio[x.temporada] || 0) + 1 })
   return { total: h.length, por, club, maxAnio: Math.max(0, ...Object.values(porAnio)), lista: h }
 }
+// ── Clásicos del fútbol argentino (cuentan en cualquier competición) ──
+const pfNorm = n => String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim()
+const CLASICOS_ARG = [
+  { k: 'super', i: '🔵🟡', t: 'Superclásico', eq: [['boca juniors', 'boca'], ['river plate', 'river']] },
+  { k: 'avellaneda', i: '🩵🔴', t: 'Clásico de Avellaneda', eq: [['racing club', 'racing'], ['independiente', 'ca independiente']] },
+  { k: 'rosarino', i: '💛🖤', t: 'Clásico rosarino', eq: [['rosario central'], ["newell's", "newell's old boys", 'newells']] },
+  { k: 'platense', i: '🦓', t: 'Clásico platense', eq: [['estudiantes', 'estudiantes de la plata', 'estudiantes lp'], ['gimnasia lp', 'gimnasia y esgrima la plata', 'gimnasia la plata']] },
+  { k: 'barrio', i: '🏘️', t: 'San Lorenzo – Huracán', eq: [['san lorenzo', 'san lorenzo de almagro'], ['huracan']] },
+  { k: 'cordobes', i: '🏔️', t: 'Clásico cordobés', eq: [['talleres', 'talleres de cordoba'], ['belgrano', 'belgrano de cordoba'], ['instituto']] },
+  { k: 'sur', i: '🟢🟤', t: 'Clásico del Sur', eq: [['banfield'], ['lanus']] },
+  { k: 'mendocino', i: '🍇', t: 'Clásico mendocino', eq: [['indep. rivadavia', 'independiente rivadavia'], ['gimnasia (mendoza)', 'gimnasia de mendoza']] },
+  { k: 'norte', i: '🦑', t: 'Clásico de zona norte', eq: [['tigre'], ['platense']] },
+]
+const GRANDES_ARG = ['boca juniors', 'river plate', 'racing club', 'independiente', 'san lorenzo']
+const GRANDES_ALIAS = { 'boca juniors': ['boca'], 'river plate': ['river'], 'racing club': ['racing'], 'independiente': ['ca independiente'], 'san lorenzo': ['san lorenzo de almagro'] }
+function clasicoDe(a, b) {
+  const x = pfNorm(a), y = pfNorm(b)
+  for (const c of CLASICOS_ARG) {
+    const ia = c.eq.findIndex(g => g.includes(x)), ib = c.eq.findIndex(g => g.includes(y))
+    if (ia >= 0 && ib >= 0 && ia !== ib) return c.k
+  }
+  return null
+}
 function pfLogros(st, ti) {
+  const totalClas = Object.values(st.clasicos).reduce((n, c) => n + c.pg, 0)
+  const distintos = Object.values(st.clasicos).filter(c => c.pg > 0).length
+  const clasicos = CLASICOS_ARG.map(c => { const v = st.clasicos[c.k] || { pj: 0, pg: 0 }; return { i: c.i, t: c.t, d: v.pj ? `${v.pg} ganado${v.pg === 1 ? '' : 's'} de ${v.pj}` : 'Ganar uno', ok: v.pg >= 1, clasico: true } })
   return [
+    ...clasicos,
+    { i: '🦁', t: 'Rey de los clásicos', d: `Ganar 10 clásicos (${totalClas})`, ok: totalClas >= 10 },
+    { i: '🗺️', t: 'Gira de clásicos', d: `Ganar 5 clásicos distintos (${distintos})`, ok: distintos >= 5 },
+    { i: '💀', t: 'Baile en el clásico', d: 'Ganar un clásico por 3 o más', ok: st.clasicoPaliza },
+    { i: '🏛️', t: 'Verdugo de los grandes', d: `Ganarle a los 5 grandes (${st.grandes.size}/5)`, ok: st.grandes.size >= 5 },
     { i: '🏆', t: 'Primer título', d: 'Ganar cualquier copa', ok: ti.total >= 1 },
     { i: '🥈', t: 'Doblete', d: '2 títulos en una temporada', ok: ti.maxAnio >= 2 },
     { i: '👑', t: 'Triplete', d: '3 títulos en una temporada', ok: ti.maxAnio >= 3 },
@@ -8072,6 +8113,19 @@ function pfLogros(st, ti) {
     { i: '⚽', t: 'Cañonero', d: '100 goles', ok: st.gf >= 100 },
     { i: '💯', t: 'Centenario', d: '100 partidos jugados', ok: st.pj >= 100 },
     { i: '🎖️', t: '50 victorias', d: 'Ganar 50 partidos', ok: st.pg >= 50 },
+    { i: '🏅', t: '100 victorias', d: 'Ganar 100 partidos', ok: st.pg >= 100 },
+    { i: '🏟️', t: '250 partidos', d: 'Jugar 250 partidos', ok: st.pj >= 250 },
+    { i: '🚀', t: 'Goleador histórico', d: '300 goles', ok: st.gf >= 300 },
+    { i: '🚜', t: 'Aplanadora', d: '10 victorias seguidas', ok: st.mejorGan >= 10 },
+    { i: '🗿', t: 'Leyenda invicta', d: '20 partidos sin perder', ok: st.mejorInv >= 20 },
+    { i: '🧤', t: 'Valla invicta', d: `10 partidos sin recibir goles (${st.vallas})`, ok: st.vallas >= 10 },
+    { i: '🎯', t: 'Festival de goles', d: 'Meter 7 o más en un partido', ok: st.maxGol >= 7 },
+    { i: '🎢', t: 'Partidazo', d: 'Un partido con 10 goles o más', ok: st.partidazo },
+    { i: '🌐', t: 'Trotamundos', d: `Ganar con 30 clubes distintos (${st.clubesGan.size})`, ok: st.clubesGan.size >= 30 },
+    { i: '📈', t: 'Eficiencia', d: 'Más del 55% de victorias (50+ partidos)', ok: st.pj >= 50 && st.pg / st.pj > 0.55 },
+    { i: '🇦🇷', t: 'Bicampeón', d: '2 Ligas AFA', ok: ti.por.liga >= 2 },
+    { i: '🌎', t: 'Bicampeón del Mundo', d: '2 Mundiales de Clubes', ok: ti.por.mundial >= 2 },
+    { i: '🗄️', t: 'Coleccionista', d: '10 títulos', ok: ti.total >= 10 },
   ]
 }
 async function editarApodo(k) {
@@ -8102,7 +8156,9 @@ function renderPerfiles() {
   const filaEq = e => `<div class="pf-fila">${escudoNombre(e.nombre, 22) || logoHTML((estado.poolArgentino || POOL_ARG).find(x => x.nombre === e.nombre)?.id || '', 22)}<span class="n">${e.nombre}</span><span class="text-gris">${e.pg}G · ${e.pj}PJ</span></div>`
   const partido = (x, cls) => x ? `<div class="pf-fila"><span class="n">${x.yo} <b style="color:${cls}">${x.gf}-${x.gc}</b> ${x.rival}</span><span class="text-gris" style="font-size:11px;">${x.comp}</span></div>` : '<p class="text-gris">Todavía no hay.</p>'
   const comps = Object.entries(st.porComp)
-  const logros = pfLogros(st, ti)
+  const logrosTodos = pfLogros(st, ti)
+  const clasLogros = logrosTodos.filter(l => l.clasico)
+  const logros = logrosTodos.filter(l => !l.clasico)
   const hechos = logros.filter(l => l.ok).length
   cont.innerHTML = `
     <div class="pf-sel">${sel}</div>
@@ -8146,6 +8202,10 @@ function renderPerfiles() {
       <div class="text-gris" style="font-size:11px;text-transform:uppercase;letter-spacing:1px;">Los que más ganaron</div>${top.map(filaEq).join('')}
       ${malditos.length ? `<div class="text-gris" style="font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-top:8px;">Los malditos (menos % de victorias)</div>${malditos.map(filaEq).join('')}` : ''}
     </div>` : ''}
+    <div class="card"><div class="card-titulo">⚔️ Clásicos — ${clasLogros.filter(l => l.ok).length}/${clasLogros.length}</div>
+      <div class="pf-logros">${clasLogros.map(l => `<div class="pf-logro ${l.ok ? 'on' : 'off'}"><div class="i">${l.i}</div><b>${l.t}</b><small>${l.d}</small></div>`).join('')}</div>
+      <p class="text-gris" style="font-size:11px;margin-top:8px;">Cuentan los clásicos ganados con cualquier club tuyo, en todas las competiciones y temporadas.</p>
+    </div>
     <div class="card"><div class="card-titulo">🎖️ Logros — ${hechos}/${logros.length}</div>
       <div class="pf-logros">${logros.map(l => `<div class="pf-logro ${l.ok ? 'on' : 'off'}"><div class="i">${l.i}</div><b>${l.t}</b><small>${l.d}</small></div>`).join('')}</div>
     </div>`

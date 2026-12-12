@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-12T05:11:06.103Z",
+  "ultimaActualizacion": "2026-12-12T05:29:57.819Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -1340,9 +1340,9 @@
           "id": "cr1_14",
           "local": "pa11",
           "visitante": "pa31",
-          "golesLocal": null,
-          "golesVisitante": null,
-          "ganador": null
+          "golesLocal": 5,
+          "golesVisitante": 3,
+          "ganador": "pa11"
         },
         {
           "id": "cr1_15",
@@ -1906,7 +1906,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-12T05:11:06.104Z",
+    "at": "2026-12-12T05:29:57.820Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -2297,6 +2297,15 @@
         "luciano",
         4,
         7
+      ],
+      [
+        "Copa Argentina",
+        "Belgrano",
+        "luciano",
+        "Gimnasia (Mendoza)",
+        "santi",
+        5,
+        3
       ],
       [
         "Copa Argentina",

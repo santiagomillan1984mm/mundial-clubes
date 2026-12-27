@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-27T19:36:10.956Z",
+  "ultimaActualizacion": "2026-12-27T19:36:12.102Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -540,7 +540,7 @@
         "local": "pa5",
         "visitante": "pa12",
         "golesLocal": 4,
-        "golesVisitante": null
+        "golesVisitante": 5
       },
       {
         "id": "liga_36",
@@ -1914,7 +1914,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-27T19:36:10.956Z",
+    "at": "2026-12-27T19:36:12.102Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -1926,7 +1926,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 34,
+        "jug": 35,
         "total": 100,
         "top": [
           {
@@ -2269,6 +2269,15 @@
         "luciano",
         7,
         2
+      ],
+      [
+        "Liga AFA",
+        "Estudiantes",
+        "santi",
+        "San Lorenzo",
+        "luciano",
+        4,
+        5
       ],
       [
         "Copa Argentina",

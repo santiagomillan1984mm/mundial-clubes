@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-27T18:32:54.215Z",
+  "ultimaActualizacion": "2026-12-27T18:32:55.608Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -532,7 +532,7 @@
         "local": "pa4",
         "visitante": "pa10",
         "golesLocal": 7,
-        "golesVisitante": null
+        "golesVisitante": 2
       },
       {
         "id": "liga_35",
@@ -1906,7 +1906,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-27T18:32:54.219Z",
+    "at": "2026-12-27T18:32:55.608Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -1918,7 +1918,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 32,
+        "jug": 33,
         "total": 100,
         "top": [
           {
@@ -2243,6 +2243,15 @@
         "luciano",
         3,
         9
+      ],
+      [
+        "Liga AFA",
+        "Rosario Central",
+        "santi",
+        "Independiente",
+        "luciano",
+        7,
+        2
       ],
       [
         "Copa Argentina",

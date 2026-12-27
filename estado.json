@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-27T18:53:39.073Z",
+  "ultimaActualizacion": "2026-12-27T18:53:40.520Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -524,7 +524,7 @@
         "local": "pa1",
         "visitante": "pa9",
         "golesLocal": 2,
-        "golesVisitante": null
+        "golesVisitante": 7
       },
       {
         "id": "liga_34",
@@ -1906,7 +1906,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-27T18:53:39.073Z",
+    "at": "2026-12-27T18:53:40.520Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -1918,7 +1918,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 33,
+        "jug": 34,
         "total": 100,
         "top": [
           {
@@ -2243,6 +2243,15 @@
         "luciano",
         3,
         9
+      ],
+      [
+        "Liga AFA",
+        "Boca Juniors",
+        "santi",
+        "Talleres",
+        "luciano",
+        2,
+        7
       ],
       [
         "Liga AFA",

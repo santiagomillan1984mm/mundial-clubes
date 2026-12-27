@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-27T18:53:40.520Z",
+  "ultimaActualizacion": "2026-12-27T19:16:25.312Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -1332,9 +1332,9 @@
           "id": "cr1_13",
           "local": "pa28",
           "visitante": "pa1",
-          "golesLocal": null,
-          "golesVisitante": null,
-          "ganador": null
+          "golesLocal": 6,
+          "golesVisitante": 8,
+          "ganador": "pa1"
         },
         {
           "id": "cr1_14",
@@ -1390,6 +1390,14 @@
           "id": "cr2_4",
           "local": "pa14",
           "visitante": "pa16",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "ganador": null
+        },
+        {
+          "id": "cr2_7",
+          "local": "pa1",
+          "visitante": "pa11",
           "golesLocal": null,
           "golesVisitante": null,
           "ganador": null
@@ -1906,7 +1914,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-27T18:53:40.520Z",
+    "at": "2026-12-27T19:16:25.313Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -2333,6 +2341,15 @@
         "luciano",
         4,
         7
+      ],
+      [
+        "Copa Argentina",
+        "Central Córdoba",
+        "luciano",
+        "Boca Juniors",
+        "santi",
+        6,
+        8
       ],
       [
         "Copa Argentina",

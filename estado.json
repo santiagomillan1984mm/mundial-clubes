@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-30T07:14:13.090Z",
+  "ultimaActualizacion": "2026-12-30T07:14:16.876Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -572,7 +572,7 @@
         "local": "pa17",
         "visitante": "pa7",
         "golesLocal": 2,
-        "golesVisitante": 2
+        "golesVisitante": 7
       },
       {
         "id": "liga_40",
@@ -1914,7 +1914,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-30T07:14:13.090Z",
+    "at": "2026-12-30T07:14:16.876Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -2313,7 +2313,7 @@
         "Lanús",
         "luciano",
         2,
-        2
+        7
       ],
       [
         "Copa Argentina",

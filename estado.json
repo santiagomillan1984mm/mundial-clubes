@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-30T06:17:11.075Z",
+  "ultimaActualizacion": "2026-12-30T06:35:47.347Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -556,14 +556,14 @@
         "local": "pa14",
         "visitante": "pa25",
         "golesLocal": 1,
-        "golesVisitante": null
+        "golesVisitante": 3
       },
       {
         "id": "liga_38",
         "jornada": 4,
         "local": "pa15",
         "visitante": "pa11",
-        "golesLocal": null,
+        "golesLocal": 5,
         "golesVisitante": null
       },
       {
@@ -1914,7 +1914,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-30T06:17:11.076Z",
+    "at": "2026-12-30T06:35:47.347Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -1926,7 +1926,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 36,
+        "jug": 37,
         "total": 100,
         "top": [
           {
@@ -2287,6 +2287,15 @@
         "luciano",
         6,
         9
+      ],
+      [
+        "Liga AFA",
+        "Defensa y Justicia",
+        "santi",
+        "Gimnasia LP",
+        "luciano",
+        1,
+        3
       ],
       [
         "Copa Argentina",

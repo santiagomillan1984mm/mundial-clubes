@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-30T06:35:47.347Z",
+  "ultimaActualizacion": "2026-12-30T06:35:48.725Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -564,7 +564,7 @@
         "local": "pa15",
         "visitante": "pa11",
         "golesLocal": 5,
-        "golesVisitante": null
+        "golesVisitante": 4
       },
       {
         "id": "liga_39",
@@ -1914,7 +1914,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-30T06:35:47.347Z",
+    "at": "2026-12-30T06:35:48.725Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -1926,7 +1926,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 37,
+        "jug": 38,
         "total": 100,
         "top": [
           {
@@ -1939,7 +1939,7 @@
             "nombre": "Belgrano",
             "dueno": "luciano",
             "pts": 9,
-            "pj": 3
+            "pj": 4
           },
           {
             "nombre": "Racing Club",
@@ -2296,6 +2296,15 @@
         "luciano",
         1,
         3
+      ],
+      [
+        "Liga AFA",
+        "Huracán",
+        "santi",
+        "Belgrano",
+        "luciano",
+        5,
+        4
       ],
       [
         "Copa Argentina",

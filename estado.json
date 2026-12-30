@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-30T07:14:05.358Z",
+  "ultimaActualizacion": "2026-12-30T07:14:06.637Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -572,7 +572,7 @@
         "local": "pa17",
         "visitante": "pa7",
         "golesLocal": 7,
-        "golesVisitante": null
+        "golesVisitante": 2
       },
       {
         "id": "liga_40",
@@ -1914,7 +1914,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-30T07:14:05.359Z",
+    "at": "2026-12-30T07:14:06.637Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
@@ -1926,7 +1926,7 @@
     "sub": {},
     "prog": {
       "liga": {
-        "jug": 38,
+        "jug": 39,
         "total": 100,
         "top": [
           {
@@ -2305,6 +2305,15 @@
         "luciano",
         5,
         4
+      ],
+      [
+        "Liga AFA",
+        "Instituto",
+        "santi",
+        "Lanús",
+        "luciano",
+        7,
+        2
       ],
       [
         "Copa Argentina",

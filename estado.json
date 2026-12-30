@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "ultimaActualizacion": "2026-12-30T06:55:10.997Z",
+  "ultimaActualizacion": "2026-12-30T07:14:05.358Z",
   "equiposArgentinos": [
     {
       "id": "arg1",
@@ -571,7 +571,7 @@
         "jornada": 4,
         "local": "pa17",
         "visitante": "pa7",
-        "golesLocal": null,
+        "golesLocal": 7,
         "golesVisitante": null
       },
       {
@@ -1914,7 +1914,7 @@
   ],
   "histAuto": {},
   "resumen": {
-    "at": "2026-12-30T06:55:10.998Z",
+    "at": "2026-12-30T07:14:05.359Z",
     "labels": {
       "liga": "Liga AFA",
       "copa": "Copa Argentina",
